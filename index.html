@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>параца! — discord community</title>
+  <link rel="icon" type="image/png" href="fav.png" />
+  <style>
+    :root {
+      --bg: #1e1f22;
+      --surface: #2b2d31;
+      --surface-2: #313338;
+      --text: #f2f3f5;
+      --muted: #b5bac1;
+      --accent: #5865f2;
+      --accent-hover: #4752c4;
+      --border: rgba(255, 255, 255, 0.08);
+      --ok: #23a55a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, segoe ui, roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      text-transform: lowercase;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      background: rgba(30, 31, 34, 0.85);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      padding: 76px 0 64px;
+      text-align: center;
+    }
+
+    .hero-logo {
+      width: 96px;
+      height: 96px;
+      border-radius: 24px;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-transform: lowercase;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover { background: var(--surface-2); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 44px auto 0;
+      max-width: 680px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.4rem;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    section { padding: 52px 0; }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .rules {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+    }
+
+    .rules ol {
+      padding-left: 20px;
+      display: grid;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    .rules strong { color: var(--text); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--ok);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <img class="brand-logo" src="logo.gif" alt="параца! logo" />
+        <span>параца!</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#channels">channels</a>
+        <a href="#rules">rules</a>
+        <a id="nav-invite" href="https://discord.gg/YOUR_INVITE" target="_blank" rel="noopener">join</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <img class="hero-logo" src="logo.gif" alt="параца! server logo" />
+      <div><span class="pill">active community • open invites :3</span></div>
+      <h1>welcome to параца!</h1>
+      <p>
+        a cozy corner of the internet to hang out, chat, share cool stuff, and never miss a session :3
+      </p>
+      <div class="actions">
+        <a id="join-btn" class="btn btn-primary" href="https://discord.gg/YOUR_INVITE" target="_blank" rel="noopener">
+          join параца!
+        </a>
+        <button id="copy-btn" class="btn btn-secondary" type="button">
+          copy invite link
+        </button>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <strong id="member-count">1,240</strong>
+          <span>members</span>
+        </div>
+        <div class="stat">
+          <strong id="online-count">86</strong>
+          <span>online now</span>
+        </div>
+        <div class="stat">
+          <strong>24/7</strong>
+          <span>voice &amp; events</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="channels" class="container">
+      <h2>what’s inside</h2>
+      <div class="grid">
+        <article class="card">
+          <h3># announcements</h3>
+          <p>server updates, events, giveaways, and important news :3</p>
+        </article>
+        <article class="card">
+          <h3># general</h3>
+          <p>daily chat, memes, introductions, and random late-night threads :3</p>
+        </article>
+        <article class="card">
+          <h3># showcase</h3>
+          <p>share your projects, clips, art, or setups and hype each other up :3</p>
+        </article>
+        <article class="card">
+          <h3>voice lounge</h3>
+          <p>drop-in voice channels for co-op runs, study sprints, and watch parties :3</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="rules" class="container">
+      <h2>server rules</h2>
+      <div class="rules">
+        <ol>
+          <li><strong>be respectful.</strong> no harassment, slurs, or targeted pile-ons :3</li>
+          <li><strong>keep things in the right channel.</strong> use threads for long tangents.</li>
+          <li><strong>no spam or unsolicited dms.</strong> ask before dropping promo links :3</li>
+          <li><strong>follow discord’s terms of service.</strong> mods have final say. other rules in server.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:12px;">
+      <span>© <span id="year"></span> параца! :3</span>
+      <span>not affiliated with discord inc.</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">invite link copied :3</div>
+
+  <script>
+    const INVITE_URL = "https://is.gd/eightthirtythree";
+    const SERVER_ID = ""; // optional: paste your discord server id if widget api is enabled
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    for (const id of ["join-btn", "nav-invite"]) {
+      document.getElementById(id).href = INVITE_URL;
+    }
+
+    const toast = document.getElementById("toast");
+    document.getElementById("copy-btn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(INVITE_URL);
+        toast.textContent = "invite link copied :3";
+      } catch {
+        toast.textContent = INVITE_URL;
+      }
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    });
+        .catch(() => {});
+    }
+  </script>
+</body>
+</html>
